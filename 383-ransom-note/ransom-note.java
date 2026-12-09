@@ -3,24 +3,22 @@ class Solution {
         if(ransomNote.length() > magazine.length()){
             return false;
         }
-        // add magazine characters
-        HashMap<Character,Integer> map = new HashMap<>();
-        for(int i = 0; i<magazine.length(); i++) {
-            map.put(magazine.charAt(i), map.getOrDefault(magazine.charAt(i), 0) + 1);
-        }
+        int[] freq = new int[26];
 
-        // now check
-        for(int i = 0; i<ransomNote.length(); i++){
-            if(map.containsKey(ransomNote.charAt(i))){
-                if(map.get(ransomNote.charAt(i)) == 1){
-                    map.remove(ransomNote.charAt(i));
-                }else{
-                    map.put(ransomNote.charAt(i),map.get(ransomNote.charAt(i)) -1);
-                }
-            }else{
+        // Store magazine character frequency
+        for(int i = 0; i<magazine.length(); i++){
+            freq[magazine.charAt(i) - 'a']++;
+        }
+        // check ransomNote characters
+        for(int i = 0; i< ransomNote.length(); i++){
+            int index = ransomNote.charAt(i) - 'a';
+
+            if(freq[index] == 0){
                 return false;
             }
-        }
+            freq[index]--;
+        } 
+        
         return true;
     }
 }

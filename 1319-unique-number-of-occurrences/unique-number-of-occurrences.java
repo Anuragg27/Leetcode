@@ -6,11 +6,13 @@ class Solution {
             map.put(arr[i], map.getOrDefault(arr[i],0) +1);
         }
         // Create hashSet to check for duplicate
-        HashSet<Integer> set = new HashSet<>(map.values());
-        if(map.size() == set.size()){
-            return true;
-        }else{
-            return false;
-        }   
+        HashSet<Integer> set = new HashSet<>();
+        for(int freq : map.values()){
+            if(set.contains(freq)){
+                return false;
+            }
+            set.add(freq);
+        }
+        return true;
     }
 }
